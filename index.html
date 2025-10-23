@@ -2,185 +2,485 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>💰 Vibrant Budget Tracker</title>
-  
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
-  
-  <!-- Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-  
-  <!-- Styles -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>💰 Premium Budget Tracker</title>
   <link rel="stylesheet" href="style.css" />
-
-  <!-- Chart.js -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-  <!-- ------------------ SIDE MENU ------------------ -->
-  <aside id="menu" class="menu" aria-label="Main Menu">
-    <h2>⚡ Menu</h2>
-    <nav>
-      <button id="aboutBtn" aria-label="About Me">📊 About Me</button>
-      <button id="showDeletedHistoryBtn" aria-label="Deleted History">🗑 Deleted History</button>
-      <button id="monthlySummaryBtn" aria-label="Monthly Summary">📊 Monthly Summary</button>
-      <button id="nextYearPlanBtn" aria-label="Next Year Plan">📅 Next Year Plan</button>
-      <button id="themeToggle" aria-label="Toggle Dark Mode">🌙 Dark Mode</button>
-      <button id="backupBtn" aria-label="Backup Data">💾 Backup</button>
-      <button id="closeMenuBtn" aria-label="Close Menu">❌ Close Menu</button>
-    </nav>
-  </aside>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <button id="menuToggleBtn" class="menu-toggle">
+        <i class="fas fa-bars"></i>
+      </button>
+      <h1 class="logo">
+        <i class="fas fa-wallet"></i>
+        BudgetPro
+      </h1>
+      <div class="header-actions">
+        <div id="notificationIcon" class="notification-icon">
+          <i class="fas fa-bell"></i>
+          <span id="notificationDot" class="notification-dot hidden"></span>
+        </div>
+        <button id="themeToggle" class="theme-toggle">
+          <i class="fas fa-moon"></i>
+        </button>
+      </div>
+    </div>
+  </header>
 
-  <!-- ------------------ MENU TOGGLE & NOTIFICATIONS ------------------ -->
-  <button id="menuToggleBtn" class="menu-toggle" aria-label="Open Menu">☰</button>
-  <div id="notificationIcon" class="notification-icon" title="Notifications">
-    🔔 <span id="notificationDot" class="hidden"></span>
-  </div>
+  <!-- Side Navigation -->
+  <nav id="sideNav" class="side-nav">
+    <div class="nav-header">
+      <h2><i class="fas fa-chart-line"></i> Dashboard</h2>
+      <button id="closeNavBtn" class="close-nav">
+        <i class="fas fa-times"></i>
+      </button>
+    </div>
+    
+    <div class="nav-content">
+      <div class="nav-section">
+        <h3>Main</h3>
+        <button class="nav-btn active" data-page="main">
+          <i class="fas fa-home"></i>
+          <span>Budget Tracker</span>
+        </button>
+      </div>
+      
+      <div class="nav-section">
+        <h3>Analytics</h3>
+        <button class="nav-btn" data-page="monthlySummary">
+          <i class="fas fa-chart-pie"></i>
+          <span>Monthly Summary</span>
+        </button>
+        <button class="nav-btn" data-page="nextYearPlan">
+          <i class="fas fa-calendar-alt"></i>
+          <span>Next Year Plan</span>
+        </button>
+      </div>
+      
+      <div class="nav-section">
+        <h3>Management</h3>
+        <button class="nav-btn" data-page="deletedHistory">
+          <i class="fas fa-trash-restore"></i>
+          <span>Deleted History</span>
+        </button>
+        <button class="nav-btn" data-page="backup">
+          <i class="fas fa-cloud-download-alt"></i>
+          <span>Backup & Export</span>
+        </button>
+      </div>
+      
+      <div class="nav-section">
+        <h3>Information</h3>
+        <button class="nav-btn" data-page="about">
+          <i class="fas fa-info-circle"></i>
+          <span>About App</span>
+        </button>
+      </div>
+    </div>
+    
+    <div class="nav-footer">
+      <div class="user-balance">
+        <span>Current Balance</span>
+        <strong id="navBalance">₹0.00</strong>
+      </div>
+    </div>
+  </nav>
 
-  <!-- ------------------ MAIN CONTENT ------------------ -->
-  <main id="mainContent" class="container card">
-    <h1>💰 Budget Tracker</h1>
+  <!-- Overlay -->
+  <div id="overlay" class="overlay hidden"></div>
 
-    <!-- Filter Section -->
-    <section class="filter-row" aria-label="Filter Transactions">
-      <label for="dateInput">📅 Filter By Month:</label>
-      <input type="month" id="dateInput" />
-      <input type="text" id="searchInput" placeholder="🔍 Search by name..." />
+  <!-- Main Content -->
+  <main class="main-content">
+    <!-- Budget Tracker -->
+    <section id="mainContent" class="content-section active">
+      <div class="section-header">
+        <h2>Budget Tracker</h2>
+        <p>Manage your income and expenses efficiently</p>
+      </div>
+
+      <!-- Quick Stats -->
+      <div class="stats-grid">
+        <div class="stat-card income">
+          <div class="stat-icon">
+            <i class="fas fa-arrow-down"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Total Income</h3>
+            <span id="totalIncomeStat">₹0.00</span>
+          </div>
+        </div>
+        <div class="stat-card expense">
+          <div class="stat-icon">
+            <i class="fas fa-arrow-up"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Total Expenses</h3>
+            <span id="totalExpenseStat">₹0.00</span>
+          </div>
+        </div>
+        <div class="stat-card balance">
+          <div class="stat-icon">
+            <i class="fas fa-balance-scale"></i>
+          </div>
+          <div class="stat-info">
+            <h3>Current Balance</h3>
+            <span id="currentBalance">₹0.00</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Filters -->
+      <div class="filters-card">
+        <div class="filter-group">
+          <label for="dateInput">
+            <i class="fas fa-calendar"></i>
+            Filter by Month
+          </label>
+          <input type="month" id="dateInput" class="filter-input" />
+        </div>
+        <div class="filter-group">
+          <label for="searchInput">
+            <i class="fas fa-search"></i>
+            Search Transactions
+          </label>
+          <input type="text" id="searchInput" placeholder="Search..." class="filter-input" />
+        </div>
+      </div>
+
+      <!-- Add Transaction Form -->
+      <div class="form-card">
+        <h3>Add New Transaction</h3>
+        <form id="expense-form" class="transaction-form">
+          <div class="form-row">
+            <div class="input-group">
+              <label for="expense-name">Transaction Name</label>
+              <input type="text" id="expense-name" placeholder="Enter transaction name" required />
+            </div>
+            <div class="input-group">
+              <label for="expense-amount">Amount (₹)</label>
+              <input type="number" id="expense-amount" placeholder="0.00" min="0" step="0.01" required />
+            </div>
+          </div>
+          
+          <div class="form-row">
+            <div class="input-group">
+              <label for="expense-type">Type</label>
+              <select id="expense-type" required>
+                <option value="" disabled selected>Select type</option>
+                <option value="Income">Income</option>
+                <option value="Expense">Expense</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="expense-category">Category</label>
+              <select id="expense-category">
+                <option value="" disabled selected>Select category</option>
+                <option value="Food">🍕 Food</option>
+                <option value="Rent">🏠 Rent</option>
+                <option value="Bills">📱 Bills</option>
+                <option value="Entertainment">🎬 Entertainment</option>
+                <option value="Shopping">🛍 Shopping</option>
+                <option value="Transport">🚗 Transport</option>
+                <option value="Healthcare">🏥 Healthcare</option>
+                <option value="Others">📦 Others</option>
+              </select>
+            </div>
+          </div>
+          
+          <div class="form-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="recurring" />
+              <span class="checkmark"></span>
+              Recurring Transaction
+            </label>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-plus"></i>
+              Add Transaction
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Transactions Table -->
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Recent Transactions</h3>
+          <span id="transactionCount">0 transactions</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="expense-list"></tbody>
+          </table>
+        </div>
+      </div>
     </section>
 
-    <!-- Expense Form -->
-    <form id="expense-form" class="form-card" aria-label="Add Transaction">
-      <input type="text" id="expense-name" placeholder="Expense Name" required />
-      <input type="number" id="expense-amount" placeholder="Amount" min="0" step="0.01" required />
-      <select id="expense-type" required>
-        <option value="" disabled selected>Type</option>
-        <option value="Income">Income</option>
-        <option value="Expense">Expense</option>
-      </select>
-      <select id="expense-category">
-        <option value="" disabled selected>Category</option>
-        <option value="Food">Food</option>
-        <option value="Rent">Rent</option>
-        <option value="Bills">Bills</option>
-        <option value="Entertainment">Entertainment</option>
-        <option value="Others">Others</option>
-      </select>
-      <label>
-        <input type="checkbox" id="recurring"> Recurring
-      </label>
-      <button type="submit" class="btn-primary"><i class="fa fa-plus"></i> Add</button>
-    </form>
+    <!-- Monthly Summary -->
+    <section id="monthlySummaryContent" class="content-section">
+      <div class="section-header">
+        <h2>Monthly Analytics</h2>
+        <p>Detailed insights into your monthly finances</p>
+      </div>
 
-    <!-- Balance Summary -->
-    <section class="summary" aria-live="polite">
-      <strong>Balance: ₹<span id="balance">0</span></strong>
+      <div class="analytics-controls">
+        <div class="input-group">
+          <label for="summaryMonth">Select Month</label>
+          <input type="month" id="summaryMonth" />
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+        <div class="analytics-card">
+          <h3>Monthly Overview</h3>
+          <div class="stats-grid compact">
+            <div class="stat-card mini income">
+              <div class="stat-icon">
+                <i class="fas fa-arrow-down"></i>
+              </div>
+              <div class="stat-info">
+                <span>Income</span>
+                <strong id="summaryIncome">₹0.00</strong>
+              </div>
+            </div>
+            <div class="stat-card mini expense">
+              <div class="stat-icon">
+                <i class="fas fa-arrow-up"></i>
+              </div>
+              <div class="stat-info">
+                <span>Expenses</span>
+                <strong id="summaryExpense">₹0.00</strong>
+              </div>
+            </div>
+            <div class="stat-card mini balance">
+              <div class="stat-icon">
+                <i class="fas fa-balance-scale"></i>
+              </div>
+              <div class="stat-info">
+                <span>Net Balance</span>
+                <strong id="summaryNet">₹0.00</strong>
+              </div>
+            </div>
+          </div>
+          <div class="transaction-count">
+            <i class="fas fa-receipt"></i>
+            <span id="summaryCount">0</span> transactions this month
+          </div>
+        </div>
+
+        <div class="chart-card">
+          <h3>Spending by Category</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+      </div>
+
+      <div id="monthlyInsights" class="insights-card"></div>
     </section>
 
-    <!-- Expense Table -->
-    <section aria-label="Expense List">
-      <table>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Amount</th>
-            <th>Type</th>
-            <th>Category</th>
-            <th>Date</th>
-            <th>Delete</th>
-          </tr>
-        </thead>
-        <tbody id="expense-list"></tbody>
-      </table>
+    <!-- Next Year Plan -->
+    <section id="nextYearPlanContent" class="content-section">
+      <div class="section-header">
+        <h2>Financial Planning</h2>
+        <p>Plan your income and expenses for the next year</p>
+      </div>
+
+      <div class="planning-grid">
+        <div class="plan-card">
+          <h3><i class="fas fa-arrow-down"></i> Expected Income</h3>
+          <div class="table-container">
+            <table class="plan-table">
+              <thead>
+                <tr><th>Source</th><th>Amount (₹)</th></tr>
+              </thead>
+              <tbody id="incomeTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="plan-card">
+          <h3><i class="fas fa-arrow-up"></i> Planned Expenses</h3>
+          <div class="table-container">
+            <table class="plan-table">
+              <thead>
+                <tr><th>Category</th><th>Amount (₹)</th></tr>
+              </thead>
+              <tbody id="expenseTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary-card">
+        <h3>Financial Summary</h3>
+        <div class="summary-stats">
+          <div class="summary-item">
+            <span>Total Income:</span>
+            <strong id="totalIncomePlan">₹0.00</strong>
+          </div>
+          <div class="summary-item">
+            <span>Total Expenses:</span>
+            <strong id="totalExpensePlan">₹0.00</strong>
+          </div>
+          <div class="summary-item highlight">
+            <span>Net Balance:</span>
+            <strong id="netBalancePlan">₹0.00</strong>
+          </div>
+        </div>
+        <button id="downloadPlanBtn" class="btn-primary">
+          <i class="fas fa-download"></i>
+          Download Plan as CSV
+        </button>
+      </div>
+    </section>
+
+    <!-- Deleted History -->
+    <section id="deletedHistoryContent" class="content-section">
+      <div class="section-header">
+        <h2>Deleted Transactions</h2>
+        <p>Review and manage deleted transactions</p>
+      </div>
+
+      <div class="table-card">
+        <div class="table-header">
+          <h3>Deleted Items</h3>
+          <span id="deletedCount">0 items</span>
+        </div>
+        <div class="table-container">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Type</th>
+                <th>Category</th>
+                <th>Date</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="deleted-list-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- About App -->
+    <section id="aboutContent" class="content-section">
+      <div class="section-header">
+        <h2>About BudgetPro</h2>
+        <p>Your personal finance companion</p>
+      </div>
+
+      <div class="about-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3>Smart Analytics</h3>
+          <p>Get detailed insights into your spending patterns with interactive charts and reports.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-calendar-alt"></i>
+          </div>
+          <h3>Future Planning</h3>
+          <p>Plan your finances for the upcoming year with our comprehensive planning tools.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3>Secure Backup</h3>
+          <p>Your data is safe with local storage and export capabilities for peace of mind.</p>
+        </div>
+      </div>
+
+      <div class="about-content">
+        <h3>Features</h3>
+        <ul class="feature-list">
+          <li><i class="fas fa-check"></i> Track income and expenses in real-time</li>
+          <li><i class="fas fa-check"></i> Categorize transactions for better organization</li>
+          <li><i class="fas fa-check"></i> Monthly filtering and search functionality</li>
+          <li><i class="fas fa-check"></i> Deleted transaction history with recovery options</li>
+          <li><i class="fas fa-check"></i> Interactive charts and analytics</li>
+          <li><i class="fas fa-check"></i> Next year financial planning</li>
+          <li><i class="fas fa-check"></i> Recurring transaction support</li>
+          <li><i class="fas fa-check"></i> Dark/light mode toggle</li>
+          <li><i class="fas fa-check"></i> Data backup and export features</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Backup & Export -->
+    <section id="backupContent" class="content-section">
+      <div class="section-header">
+        <h2>Backup & Export</h2>
+        <p>Secure your financial data</p>
+      </div>
+
+      <div class="backup-grid">
+        <div class="backup-card">
+          <div class="backup-icon">
+            <i class="fas fa-file-export"></i>
+          </div>
+          <h3>Export Data</h3>
+          <p>Download your transaction data as JSON or CSV files for external use.</p>
+          <button id="exportJsonBtn" class="btn-secondary">
+            <i class="fas fa-download"></i>
+            Export as JSON
+          </button>
+          <button id="exportCsvBtn" class="btn-secondary">
+            <i class="fas fa-file-csv"></i>
+            Export as CSV
+          </button>
+        </div>
+
+        <div class="backup-card">
+          <div class="backup-icon">
+            <i class="fas fa-cloud-upload-alt"></i>
+          </div>
+          <h3>Import Data</h3>
+          <p>Restore your data from previously exported backup files.</p>
+          <input type="file" id="importFile" accept=".json,.csv" class="file-input" />
+          <label for="importFile" class="btn-secondary">
+            <i class="fas fa-upload"></i>
+            Import Data
+          </label>
+        </div>
+
+        <div class="backup-card">
+          <div class="backup-icon">
+            <i class="fas fa-database"></i>
+          </div>
+          <h3>Data Management</h3>
+          <p>Manage your local data storage and clear all data if needed.</p>
+          <button id="clearDataBtn" class="btn-danger">
+            <i class="fas fa-trash"></i>
+            Clear All Data
+          </button>
+        </div>
+      </div>
     </section>
   </main>
 
-  <!-- ------------------ DELETED HISTORY ------------------ -->
-  <section id="deletedHistoryContent" class="container card hidden">
-    <h1>🗑 Deleted Transactions</h1>
-    <button id="backToMainBtn" class="btn-secondary">← Back</button>
-    <table>
-      <thead>
-        <tr>
-          <th>Name</th>
-          <th>Amount</th>
-          <th>Type</th>
-          <th>Category</th>
-          <th>Date</th>
-          <th>Delete Permanently</th>
-        </tr>
-      </thead>
-      <tbody id="deleted-list-body"></tbody>
-    </table>
-  </section>
+  <!-- Toast Notifications -->
+  <div id="toastContainer" class="toast-container"></div>
 
-  <!-- ------------------ ABOUT ME ------------------ -->
-  <section id="aboutContent" class="container card hidden">
-    <h1>📊 About Me</h1>
-    <p>Welcome! I am <strong>Simple Budget Tracker</strong>. Track your income and expenses, plan your budget, and manage money efficiently. 💰</p>
-    <ul>
-      <li>Track income and expenses</li>
-      <li>Filter by month, search by name/category</li>
-      <li>Deleted transaction history with permanent delete</li>
-      <li>Monthly summary with charts</li>
-      <li>Next year plan with CSV download</li>
-      <li>Recurring transactions</li>
-      <li>Undo delete</li>
-      <li>Dark mode toggle</li>
-      <li>Backup & export</li>
-    </ul>
-    <button id="backToMainFromAbout" class="btn-secondary">← Back to Tracker</button>
-  </section>
-
-  <!-- ------------------ NEXT YEAR PLAN ------------------ -->
-  <section id="nextYearPlanContent" class="container card hidden">
-    <h2>📅 Next Year Plan</h2>
-
-    <h3>Income</h3>
-    <table id="incomeTable" class="plan-table">
-      <thead><tr><th>Name</th><th>Amount (₹)</th></tr></thead>
-      <tbody></tbody>
-    </table>
-
-    <h3>Expenses</h3>
-    <table id="expenseTable" class="plan-table">
-      <thead><tr><th>Name</th><th>Amount (₹)</th></tr></thead>
-      <tbody></tbody>
-    </table>
-
-    <div class="totals">
-      <p>Total Income: ₹<span id="totalIncome">0.00</span></p>
-      <p>Total Expense: ₹<span id="totalExpense">0.00</span></p>
-      <p>Net Balance: ₹<span id="netBalance">0.00</span></p>
-    </div>
-
-    <div class="plan-buttons">
-      <button id="backToMainFromPlanBtn" class="btn-secondary">← Back</button>
-      <button id="downloadPlanBtn" class="btn-primary">⬇ Download Plan</button>
-    </div>
-  </section>
-
-  <!-- ------------------ MONTHLY SUMMARY ------------------ -->
-  <section id="monthlySummaryContent" class="container card hidden">
-    <h1>📊 Monthly Summary</h1>
-
-    <label for="summaryMonth">Select Month:</label>
-    <input type="month" id="summaryMonth" />
-
-    <div class="summary-stats">
-      <p>Total Income: ₹<span id="summaryIncome">0.00</span></p>
-      <p>Total Expenses: ₹<span id="summaryExpense">0.00</span></p>
-      <p>Net Balance: ₹<span id="summaryNet">0.00</span></p>
-      <p>Transactions this month: <span id="summaryCount">0</span></p>
-    </div>
-
-    <canvas id="monthlyChart" width="400" height="400"></canvas>
-    <div id="monthlyInsights"></div>
-
-    <button id="backToMainFromSummary" class="btn-secondary">← Back</button>
-  </section>
-
-  <!-- ------------------ SCRIPT ------------------ -->
   <script src="script.js"></script>
 </body>
 </html>
