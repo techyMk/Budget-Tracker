@@ -1,0 +1,301 @@
+/* ---------------------- GENERAL STYLES ---------------------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  margin: 0;
+  padding: 20px;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #2c3e50;
+  transition: background 0.4s, color 0.4s;
+}
+
+body.dark-mode {
+  background: #1e1e1e;
+  color: #f1f1f1;
+}
+
+body.dark-mode .card,
+body.dark-mode .plan-table,
+body.dark-mode table {
+  background: #2c2c2c;
+  color: #fff;
+}
+
+.hidden { display: none; }
+
+h1 {
+  text-align: center;
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  text-shadow: 1px 2px 6px rgba(0,0,0,0.2);
+}
+
+/* ---------------------- CARD & FORM ---------------------- */
+.card {
+  background: #fff;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+  margin-top: 25px;
+  transition: all 0.3s ease;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+}
+
+.form-card {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+input, select {
+  padding: 12px 15px;
+  border: 2px solid #ddd;
+  border-radius: 12px;
+  transition: 0.3s;
+  font-size: 15px;
+}
+
+input:focus, select:focus {
+  border-color: #667eea;
+  box-shadow: 0 0 10px rgba(102,126,234,0.3);
+  outline: none;
+}
+
+/* ---------------------- BUTTONS ---------------------- */
+.btn-primary, .btn-secondary {
+  border: none;
+  padding: 12px 22px;
+  color: white;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+  font-size: 14px;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, #43e97b, #38f9d7);
+}
+
+.btn-secondary {
+  background: linear-gradient(135deg, #f7971e, #ffd200);
+}
+
+.btn-primary:hover, .btn-secondary:hover {
+  transform: scale(1.08);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.15);
+}
+
+/* ---------------------- SUMMARY & TABLE ---------------------- */
+.summary {
+  margin-top: 18px;
+  text-align: center;
+  background: #f1f9ff;
+  padding: 14px;
+  border-radius: 12px;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  background: #fafafa;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.05);
+}
+
+th {
+  background: #667eea;
+  color: white;
+  padding: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+td {
+  text-align: center;
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+}
+
+.delete-btn, .permanent-delete-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  cursor: pointer;
+  font-size: 20px;
+  transition: transform 0.2s;
+}
+
+.delete-btn:hover, .permanent-delete-btn:hover {
+  transform: scale(1.2);
+}
+
+/* ---------------------- MENU ---------------------- */
+.menu {
+  position: fixed;
+  left: -260px;
+  width: 240px;
+  height: 100%;
+  background: #2c3e50;
+  color: white;
+  padding: 25px 20px;
+  transition: 0.4s;
+  border-radius: 0 16px 16px 0;
+  z-index: 999;
+}
+
+.menu.visible { left: 0; }
+
+.menu h2 { 
+  color: #f1c40f; 
+  font-size: 1.6rem;
+  margin-bottom: 20px;
+}
+
+.menu button {
+  width: 100%;
+  margin: 12px 0;
+  padding: 12px;
+  border: none;
+  border-radius: 12px;
+  background: #34495e;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.3s;
+}
+
+.menu button:hover { background: #16a085; }
+
+/* ---------------------- TOGGLE & ICONS ---------------------- */
+.menu-toggle, .notification-icon {
+  position: fixed;
+  top: 20px;
+  background: #fff;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+  cursor: pointer;
+  padding: 12px;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.menu-toggle { left: 20px; }
+.notification-icon { right: 20px; font-size: 22px; }
+
+.menu-toggle:hover, .notification-icon:hover {
+  transform: scale(1.1);
+}
+
+/* ---------------------- TOAST ---------------------- */
+.toast {
+  position: fixed;
+  top: 25px;
+  right: 25px;
+  background-color: #333;
+  color: #fff;
+  padding: 14px 20px;
+  border-radius: 8px;
+  box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+  z-index: 9999;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px;
+  opacity: 0.95;
+  animation: fadein 0.3s ease;
+}
+
+@keyframes fadein {
+  0% { opacity: 0; transform: translateY(-10px);}
+  100% { opacity: 0.95; transform: translateY(0);}
+}
+
+/* ---------------------- PLAN TABLE ---------------------- */
+.plan-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+  margin-bottom: 25px;
+  background-color: #fff;
+  box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.plan-table th, .plan-table td {
+  padding: 14px;
+  text-align: center;
+  border-bottom: 1px solid #ddd;
+  font-size: 14px;
+}
+
+.plan-table th {
+  background-color: #667eea;
+  color: white;
+  font-weight: 600;
+}
+
+.totals {
+  margin-top: 18px;
+  font-weight: bold;
+  text-align: center;
+  font-size: 15px;
+}
+
+/* ---------------------- FILTER ROW ---------------------- */
+.filter-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 25px auto;
+  flex-wrap: wrap;
+}
+
+.filter-row label {
+  font-weight: 600;
+  color: #333;
+}
+
+.filter-row input[type="month"], 
+.filter-row input[type="text"] {
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  font-size: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+}
+
+.filter-row input[type="month"]:focus, 
+.filter-row input[type="text"]:focus { 
+  border-color: #007bff; 
+  box-shadow: 0 0 8px rgba(0, 123, 255, 0.3); 
+}
+
+/* ---------------------- MONTHLY CHART ---------------------- */
+#monthlyChart {
+  max-width: 100%;
+  width: 450px;
+  height: 450px;
+  display: block;
+  margin: 25px auto;
+  background: #fff;
+  border-radius: 24px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.05);
+  padding: 15px;
+  transition: all 0.3s;
+}
+
+#monthlyChart:hover {
+  transform: scale(1.02);
+}
